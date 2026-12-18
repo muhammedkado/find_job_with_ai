@@ -135,7 +135,11 @@ Alpine.data('wizard', () => ({
                 experience: this.profile.experience,
                 projects: this.profile.projects,
             });
-            this.jobs = data.jobs || [];
+            // Best match first. Live results are sorted server-side already, but
+            // the sample set is not, and the UI should not depend on either.
+            this.jobs = [...(data.jobs || [])].sort(
+                (a, b) => (Number(b.compatibility) || 0) - (Number(a.compatibility) || 0),
+            );
             this.jobsMeta = data.meta || null;
             this.notice = data.meta?.demo_limited
                 ? "Today's demo AI budget is used up — showing sample matches instead."
