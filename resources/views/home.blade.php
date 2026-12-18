@@ -3,12 +3,12 @@
 @section('content')
 <div x-data="wizard" x-cloak>
 
-    <ol class="mb-8 flex items-center gap-3 text-sm font-medium">
-        <li :class="step >= 1 ? 'text-indigo-600' : 'text-slate-400'">1. Upload</li>
-        <li class="text-slate-300">&rarr;</li>
-        <li :class="step >= 2 ? 'text-indigo-600' : 'text-slate-400'">2. Profile</li>
-        <li class="text-slate-300">&rarr;</li>
-        <li :class="step >= 3 ? 'text-indigo-600' : 'text-slate-400'">3. Matches</li>
+    <ol aria-label="Progress" class="mb-8 flex items-center gap-3 text-sm font-medium">
+        <li :class="step >= 1 ? 'text-indigo-600' : 'text-[#64748b]'" :aria-current="step === 1 ? 'step' : null">1. Upload</li>
+        <li aria-hidden="true" class="text-[#64748b]">&rarr;</li>
+        <li :class="step >= 2 ? 'text-indigo-600' : 'text-[#64748b]'" :aria-current="step === 2 ? 'step' : null">2. Profile</li>
+        <li aria-hidden="true" class="text-[#64748b]">&rarr;</li>
+        <li :class="step >= 3 ? 'text-indigo-600' : 'text-[#64748b]'" :aria-current="step === 3 ? 'step' : null">3. Matches</li>
     </ol>
 
     <div x-show="notice" x-text="notice" class="mb-6 rounded-lg bg-indigo-50 px-4 py-3 text-sm text-indigo-700"></div>
@@ -21,7 +21,7 @@
     <div x-show="step === 1">
         <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-10 text-center">
             <h1 class="text-2xl font-bold text-slate-900">Upload your CV</h1>
-            <p class="mx-auto mt-2 max-w-md text-slate-500">Drop a PDF and AI turns it into a structured profile, editable and ready to score against real job postings.</p>
+            <p class="mx-auto mt-2 max-w-md text-[#64748b]">Drop a PDF and AI turns it into a structured profile, editable and ready to score against real job postings.</p>
             <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
                 <label class="relative cursor-pointer rounded-lg bg-indigo-600 px-5 py-2.5 font-medium text-white hover:bg-indigo-500 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600">
                     <span x-show="!loading">Choose a PDF</span>
@@ -33,7 +33,7 @@
                     Try with sample CV
                 </button>
             </div>
-            <p class="mt-4 text-xs text-slate-400">PDF only, up to 2MB. The file is parsed and discarded, never stored.</p>
+            <p class="mt-4 text-sm text-[#64748b]">PDF only, up to 2MB. The file is parsed and discarded, never stored.</p>
         </div>
     </div>
 
@@ -111,7 +111,7 @@
                                 </div>
                                 <textarea :id="'exp-' + i + '-description'" x-model="exp.description" rows="3" class="field mt-1 text-sm"></textarea>
                             </div>
-                            <button @click="removeExperience(i)" class="mt-2 text-xs font-medium text-red-500 hover:text-red-700">Remove</button>
+                            <button @click="removeExperience(i)" class="mt-2 text-sm font-medium text-red-700 hover:text-red-800">Remove</button>
                         </div>
                     </template>
                 </div>
@@ -122,7 +122,7 @@
                         <button @click="addProject" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">+ Add</button>
                     </div>
                     <template x-if="profile.projects.length === 0">
-                        <p class="text-sm text-slate-400">No projects listed &mdash; add one, or skip straight to matching jobs.</p>
+                        <p class="text-sm text-[#64748b]">No projects listed &mdash; add one, or skip straight to matching jobs.</p>
                     </template>
                     <template x-for="(proj, i) in profile.projects" :key="i">
                         <div class="mb-3 rounded-lg border border-slate-200 p-4">
@@ -146,7 +146,7 @@
                                 </div>
                                 <textarea :id="'proj-' + i + '-description'" x-model="proj.description" rows="3" class="field mt-1 text-sm"></textarea>
                             </div>
-                            <button @click="removeProject(i)" class="mt-2 text-xs font-medium text-red-500 hover:text-red-700">Remove</button>
+                            <button @click="removeProject(i)" class="mt-2 text-sm font-medium text-red-700 hover:text-red-800">Remove</button>
                         </div>
                     </template>
                 </div>
@@ -172,7 +172,7 @@
         </div>
 
         <template x-if="jobs.length === 0">
-            <p class="text-sm text-slate-400">No jobs came back for this search.</p>
+            <p class="text-sm text-[#64748b]">No jobs came back for this search.</p>
         </template>
 
         <div class="space-y-4">
