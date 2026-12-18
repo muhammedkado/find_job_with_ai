@@ -13,6 +13,15 @@ class JobSearchController extends Controller
 {
     public function searchJobs(Request $request)
     {
+        // Same limits as POST /wizard/jobs: these values are forwarded to a paid API.
+        $request->validate([
+            'position' => 'nullable|string|max:100',
+            'page' => 'nullable|integer|between:1,5',
+            'num_pages' => 'nullable|integer|in:1',
+            'country' => 'nullable|string|alpha|size:2',
+            'date_posted' => 'nullable|string|in:all,today,3days,week,month',
+        ]);
+
         $query = $request->input('position', 'developer jobs');
         $page = $request->input('page', 1);
         $numPages = $request->input('num_pages', 1);
@@ -61,7 +70,11 @@ class JobSearchController extends Controller
             'experience' => 'nullable|array',
             'experience.*.description' => 'nullable|string|max:10000',
             'summary' => 'nullable|string|max:10000',
-            'position' => 'nullable|string',
+            'position' => 'nullable|string|max:100',
+            'page' => 'nullable|integer|between:1,5',
+            'num_pages' => 'nullable|integer|in:1',
+            'country' => 'nullable|string|alpha|size:2',
+            'date_posted' => 'nullable|string|in:all,today,3days,week,month',
         ]);
 
         if ($validator->fails()) {
@@ -257,10 +270,22 @@ class JobSearchController extends Controller
 
         $compatibilityScores = [];
         foreach ($result['jobs'] ?? [] as $jobId => $jobData) {
+            // The model is not trusted to keep the shape: the page expects plain
+            // lists of strings (an object or a nested array would break it).
+            $strings = static fn ($list): array => is_array($list)
+                ? array_values(array_filter(array_map(
+                    static fn ($item) => is_scalar($item) ? trim((string) $item) : '',
+                    $list
+                ), static fn (string $item) => $item !== ''))
+                : [];
+
+            $jobData = is_array($jobData) ? $jobData : [];
+            $reasons = $strings($jobData['reasons'] ?? null);
+
             $compatibilityScores[$jobId] = [
-                'score' => intval($jobData['score'] ?? 0),
-                'reasons' => is_array($jobData['reasons'] ?? null) ? $jobData['reasons'] : ['No analysis provided'],
-                'gaps' => is_array($jobData['gaps'] ?? null) ? array_values($jobData['gaps']) : [],
+                'score' => max(0, min(100, intval($jobData['score'] ?? 0))),
+                'reasons' => $reasons !== [] || isset($jobData['gaps']) ? $reasons : ['No analysis provided'],
+                'gaps' => $strings($jobData['gaps'] ?? null),
             ];
         }
 

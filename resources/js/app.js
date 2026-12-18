@@ -11,6 +11,11 @@ function emptyProject() {
     return { title: '', description: '', technologies: '', duration: '' };
 }
 
+// The server sends lists of strings; stay safe if a response ever has another shape.
+function textList(value) {
+    return Array.isArray(value) ? value.filter((item) => typeof item === 'string' && item !== '') : [];
+}
+
 function looksLikeGap(text) {
     return /^\s*(no|not|lacks?|lacking|missing|limited|without|gap:)\b/i.test(String(text));
 }
@@ -176,13 +181,13 @@ Alpine.data('wizard', () => ({
     // return gaps in match_gaps; anything in match_reasons that reads like a
     // gap ("No Kubernetes experience listed") is moved over as a fallback.
     strengths(job) {
-        return (job.match_reasons || []).filter((reason) => !looksLikeGap(reason));
+        return textList(job.match_reasons).filter((reason) => !looksLikeGap(reason));
     },
 
     gaps(job) {
         return [
-            ...(job.match_gaps || []),
-            ...(job.match_reasons || []).filter(looksLikeGap),
+            ...textList(job.match_gaps),
+            ...textList(job.match_reasons).filter(looksLikeGap),
         ];
     },
 
