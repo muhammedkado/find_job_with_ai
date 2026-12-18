@@ -22,7 +22,7 @@
         @yield('content')
     </main>
 
-    <footer class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-400">
+    <footer class="mx-auto max-w-5xl px-4 py-10 text-sm text-[#64748b]">
         Public demo &mdash; AI calls are rate-limited and fall back to sample data once the daily budget is used up.
     </footer>
 </body>

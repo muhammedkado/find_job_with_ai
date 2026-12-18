@@ -8,6 +8,49 @@ body {
     font-family: var(--font-sans);
 }
 
+/* One visible keyboard-focus style for every link and button. */
+:where(a, button, summary):focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+}
+
 [x-cloak] {
     display: none !important;
+}
+
+/*
+ * Form fields. Tailwind v4's preflight zeroes borders, padding and
+ * backgrounds, so without this every input rendered as plain text and the
+ * profile step did not look editable.
+ */
+@layer components {
+    .field {
+        display: block;
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+        background-color: #fff;
+        padding: 0.5rem 0.75rem;
+        color: #0f172a;
+        line-height: 1.5;
+    }
+
+    .field::placeholder {
+        color: #64748b;
+    }
+
+    .field:hover {
+        border-color: #94a3b8;
+    }
+
+    .field:focus-visible {
+        border-color: #4f46e5;
+        outline: 2px solid #4f46e5;
+        outline-offset: 1px;
+    }
+
+    textarea.field {
+        resize: vertical;
+    }
 }

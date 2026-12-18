@@ -1,13 +1,31 @@
 /**
  * We'll load the axios HTTP library which allows us to easily issue requests
- * to our Laravel back-end. This library automatically handles sending the
- * CSRF token as a header based on the value of the "XSRF" token cookie.
+ * to our Laravel back-end.
  */
 
 import axios from 'axios';
 window.axios = axios;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+/**
+ * CSRF: send the token from the <meta name="csrf-token"> tag as X-CSRF-TOKEN,
+ * and never read the XSRF-TOKEN cookie.
+ *
+ * Other *.mkado.dev apps set their own XSRF-TOKEN cookie with domain=.mkado.dev.
+ * The browser then sends two cookies with the same name, axios' default cookie
+ * lookup picks the foreign one first, and every POST fails with 419. The meta
+ * tag is rendered by this app for this session, so it is always the right one.
+ * Laravel's VerifyCsrfToken still checks every POST; only the transport changes.
+ */
+const csrfMeta = document.head.querySelector('meta[name="csrf-token"]');
+
+if (csrfMeta) {
+    window.axios.defaults.headers.common['X-CSRF-TOKEN'] = csrfMeta.content;
+}
+
+window.axios.defaults.withXSRFToken = false;
+window.axios.defaults.xsrfCookieName = undefined;
 
 /**
  * Echo exposes an expressive API for subscribing to channels and listening
