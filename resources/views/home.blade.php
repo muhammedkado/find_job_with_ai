@@ -186,7 +186,12 @@
                                 <li x-text="reason"></li>
                             </template>
                         </ul>
-                        <a :href="job.job_apply_link" target="_blank" rel="noopener" class="mt-3 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-800">Apply &rarr;</a>
+                        <template x-if="applyLink(job)">
+                            <a :href="applyLink(job)" target="_blank" rel="noopener" class="mt-3 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-800">Apply &rarr;<span class="sr-only"> (opens in a new tab)</span></a>
+                        </template>
+                        <template x-if="jobsMeta?.sample">
+                            <span class="mt-3 inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600" title="Made-up job for the demo, there is nothing to apply to">Sample listing</span>
+                        </template>
                     </div>
                     <span class="shrink-0 rounded-full px-3 py-1 text-sm font-semibold ring-1 ring-inset" :class="scoreColor(job.compatibility)" x-text="job.compatibility + '%'"></span>
                 </div>

@@ -160,6 +160,14 @@ Alpine.data('wizard', () => ({
         this.notice = null;
     },
 
+    // Apply only for real postings with a real http(s) URL. Sample matches are
+    // made up, so they get a "Sample listing" chip instead of a link.
+    applyLink(job) {
+        if (this.jobsMeta?.sample) return null;
+        const url = job.job_apply_link;
+        return typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null;
+    },
+
     scoreColor(score) {
         if (score >= 75) return 'bg-emerald-100 text-emerald-800 ring-emerald-600/20';
         if (score >= 45) return 'bg-amber-100 text-amber-800 ring-amber-600/20';
