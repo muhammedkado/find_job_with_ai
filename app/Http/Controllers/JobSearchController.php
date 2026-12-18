@@ -130,7 +130,7 @@ class JobSearchController extends Controller
 
             $processedJobs = array_map(function ($job) use ($compatibilityScores) {
                 $jobId = $job['job_id'];
-                $scoreData = $compatibilityScores[$jobId] ?? ['score' => 0, 'reasons' => []];
+                $scoreData = $compatibilityScores[$jobId] ?? ['score' => 0, 'reasons' => [], 'gaps' => []];
 
                 return [
                     'job_id' => $jobId,
@@ -145,6 +145,7 @@ class JobSearchController extends Controller
                     'employer_name' => $job['employer_name'] ?? null,
                     'compatibility' => (int) ($scoreData['score'] ?? 0),
                     'match_reasons' => $scoreData['reasons'],
+                    'match_gaps' => $scoreData['gaps'],
                 ];
             }, $jobs);
 
@@ -212,7 +213,8 @@ class JobSearchController extends Controller
           "jobs": {
             "JOB_ID": {
               "score": 0-100,
-              "reasons": ["reason 1", "reason 2"]
+              "reasons": ["why the candidate fits 1", "why the candidate fits 2"],
+              "gaps": ["requirement the candidate is missing 1"]
             }
           }
         }
@@ -220,7 +222,7 @@ class JobSearchController extends Controller
         **Candidate Profile**:
         {$candidateInfo}
         **Job Analysis Instructions**:
-        1. For each job, identify 3-5 key match reasons
+        1. For each job, identify 3-5 key match reasons, and list missing requirements separately under "gaps" (empty array if none)
         2. Score based on technical requirements matching
         3. Prioritize specific technologies over generic terms
         4. Consider years of experience where mentioned
@@ -258,6 +260,7 @@ class JobSearchController extends Controller
             $compatibilityScores[$jobId] = [
                 'score' => intval($jobData['score'] ?? 0),
                 'reasons' => is_array($jobData['reasons'] ?? null) ? $jobData['reasons'] : ['No analysis provided'],
+                'gaps' => is_array($jobData['gaps'] ?? null) ? array_values($jobData['gaps']) : [],
             ];
         }
 

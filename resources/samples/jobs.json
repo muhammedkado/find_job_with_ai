@@ -12,7 +12,8 @@
             "employer_logo": null,
             "employer_name": "Riverbank Systems",
             "compatibility": 92,
-            "match_reasons": ["Laravel + PostgreSQL match exactly", "Seniority level matches (6 yrs experience)", "REST API ownership matches recent role"]
+            "match_reasons": ["Laravel + PostgreSQL match exactly", "Seniority level matches (6 yrs experience)", "REST API ownership matches recent role"],
+            "match_gaps": []
         },
         {
             "job_id": "sample-2",
@@ -26,7 +27,8 @@
             "employer_logo": null,
             "employer_name": "Fintrust Labs",
             "compatibility": 88,
-            "match_reasons": ["Direct experience with payments reconciliation", "PHP + MySQL match", "Prior fintech background"]
+            "match_reasons": ["Direct experience with payments reconciliation", "PHP + MySQL match", "Prior fintech background"],
+            "match_gaps": []
         },
         {
             "job_id": "sample-3",
@@ -40,7 +42,8 @@
             "employer_logo": null,
             "employer_name": "Northline Logistics",
             "compatibility": 81,
-            "match_reasons": ["Redis + REST API design match", "Logistics domain experience", "Mentoring experience matches team-lead expectations"]
+            "match_reasons": ["Redis + REST API design match", "Logistics domain experience", "Mentoring experience matches team-lead expectations"],
+            "match_gaps": []
         },
         {
             "job_id": "sample-4",
@@ -54,7 +57,8 @@
             "employer_logo": null,
             "employer_name": "Cloudbeam",
             "compatibility": 54,
-            "match_reasons": ["PHP background transfers", "No Kubernetes/Terraform experience listed"]
+            "match_reasons": ["PHP background transfers"],
+            "match_gaps": ["No Kubernetes/Terraform experience listed"]
         },
         {
             "job_id": "sample-5",
@@ -68,7 +72,8 @@
             "employer_logo": null,
             "employer_name": "ShipRight",
             "compatibility": 76,
-            "match_reasons": ["Laravel backend matches strongly", "No frontend/React experience listed", "Logistics domain matches"]
+            "match_reasons": ["Laravel backend matches strongly", "Logistics domain matches"],
+            "match_gaps": ["No frontend/React experience listed"]
         },
         {
             "job_id": "sample-6",
@@ -82,7 +87,8 @@
             "employer_logo": null,
             "employer_name": "Ledgerly",
             "compatibility": 85,
-            "match_reasons": ["Direct experience with banking API integrations", "Idempotency handling matches project history", "Payments domain matches Fintrust experience"]
+            "match_reasons": ["Direct experience with banking API integrations", "Idempotency handling matches project history", "Payments domain matches Fintrust experience"],
+            "match_gaps": []
         },
         {
             "job_id": "sample-7",
@@ -96,7 +102,8 @@
             "employer_logo": null,
             "employer_name": "Stackframe",
             "compatibility": 41,
-            "match_reasons": ["Docker experience listed", "No CI/CD pipeline ownership mentioned"]
+            "match_reasons": ["Docker experience listed"],
+            "match_gaps": ["No CI/CD pipeline ownership mentioned"]
         },
         {
             "job_id": "sample-8",
@@ -110,7 +117,8 @@
             "employer_logo": null,
             "employer_name": "Riverbank Systems",
             "compatibility": 89,
-            "match_reasons": ["Laravel + REST API ownership matches", "Mentoring two juniors matches lead requirement", "Located in same city"]
+            "match_reasons": ["Laravel + REST API ownership matches", "Mentoring two juniors matches lead requirement", "Located in same city"],
+            "match_gaps": []
         },
         {
             "job_id": "sample-9",
@@ -124,7 +132,8 @@
             "employer_logo": null,
             "employer_name": "Datastream Co",
             "compatibility": 22,
-            "match_reasons": ["No Python or data-warehouse experience listed"]
+            "match_reasons": [],
+            "match_gaps": ["No Python or data-warehouse experience listed"]
         },
         {
             "job_id": "sample-10",
@@ -138,7 +147,8 @@
             "employer_logo": null,
             "employer_name": "Connectly",
             "compatibility": 83,
-            "match_reasons": ["Banking + logistics partner integration experience matches directly", "REST API design experience"]
+            "match_reasons": ["Banking + logistics partner integration experience matches directly", "REST API design experience"],
+            "match_gaps": []
         }
     ],
     "meta": {

@@ -11,6 +11,10 @@ function emptyProject() {
     return { title: '', description: '', technologies: '', duration: '' };
 }
 
+function looksLikeGap(text) {
+    return /^\s*(no|not|lacks?|lacking|missing|limited|without|gap:)\b/i.test(String(text));
+}
+
 Alpine.data('wizard', () => ({
     step: 1,
     loading: false,
@@ -166,6 +170,20 @@ Alpine.data('wizard', () => ({
         if (this.jobsMeta?.sample) return null;
         const url = job.job_apply_link;
         return typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null;
+    },
+
+    // Strengths and gaps are shown in two lists. Gemini and the sample data
+    // return gaps in match_gaps; anything in match_reasons that reads like a
+    // gap ("No Kubernetes experience listed") is moved over as a fallback.
+    strengths(job) {
+        return (job.match_reasons || []).filter((reason) => !looksLikeGap(reason));
+    },
+
+    gaps(job) {
+        return [
+            ...(job.match_gaps || []),
+            ...(job.match_reasons || []).filter(looksLikeGap),
+        ];
     },
 
     scoreColor(score) {

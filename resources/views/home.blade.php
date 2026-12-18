@@ -181,11 +181,26 @@
                     <div class="min-w-0">
                         <h3 class="font-semibold text-slate-900" x-text="job.job_title"></h3>
                         <p class="text-sm text-slate-500" x-text="[job.employer_name, job.job_location].filter(Boolean).join(' · ')"></p>
-                        <ul class="mt-2 list-inside list-disc space-y-0.5 text-sm text-slate-600">
-                            <template x-for="reason in job.match_reasons" :key="reason">
-                                <li x-text="reason"></li>
-                            </template>
-                        </ul>
+                        <template x-if="strengths(job).length">
+                            <div class="mt-3">
+                                <h4 class="text-xs font-semibold uppercase tracking-wide text-[#047857]">Why it fits</h4>
+                                <ul class="mt-1 space-y-0.5 text-sm text-slate-700">
+                                    <template x-for="reason in strengths(job)" :key="reason">
+                                        <li class="flex gap-2"><span aria-hidden="true" class="font-semibold text-[#047857]">&#10003;</span><span x-text="reason"></span></li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                        <template x-if="gaps(job).length">
+                            <div class="mt-3">
+                                <h4 class="text-xs font-semibold uppercase tracking-wide text-[#b45309]">Gaps</h4>
+                                <ul class="mt-1 space-y-0.5 text-sm text-[#b45309]">
+                                    <template x-for="gap in gaps(job)" :key="gap">
+                                        <li class="flex gap-2"><span aria-hidden="true" class="font-semibold text-[#b45309]">&#10005;</span><span x-text="gap"></span></li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
                         <template x-if="applyLink(job)">
                             <a :href="applyLink(job)" target="_blank" rel="noopener" class="mt-3 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-800">Apply &rarr;<span class="sr-only"> (opens in a new tab)</span></a>
                         </template>
