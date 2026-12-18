@@ -12,7 +12,10 @@
     </ol>
 
     <div x-show="notice" x-text="notice" class="mb-6 rounded-lg bg-indigo-50 px-4 py-3 text-sm text-indigo-700"></div>
-    <div x-show="error" x-text="error" class="mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"></div>
+    <div x-show="error" role="alert" class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <span x-text="error"></span>
+        <button type="button" x-show="sessionExpired" @click="reload" class="rounded-lg bg-red-700 px-3 py-1.5 font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">Reload</button>
+    </div>
 
     {{-- STEP 1: upload --}}
     <div x-show="step === 1">

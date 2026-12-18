@@ -15,6 +15,7 @@ Alpine.data('wizard', () => ({
     step: 1,
     loading: false,
     error: null,
+    sessionExpired: false,
     notice: null,
     profile: null,
     jobs: [],
@@ -28,7 +29,7 @@ Alpine.data('wizard', () => ({
             const { data } = await window.axios.post('/wizard/upload-cv', { sample: true });
             this.applyProfile(data);
         } catch (e) {
-            this.error = e.response?.data?.message || 'Something went wrong loading the sample CV.';
+            this.showError(e, 'Something went wrong loading the sample CV.');
         }
         this.loading = false;
     },
@@ -50,10 +51,27 @@ Alpine.data('wizard', () => ({
                 this.error = data.message;
             }
         } catch (e) {
-            this.error = e.response?.data?.message || 'Could not read that PDF. Try another file.';
+            this.showError(e, 'Could not read that PDF. Try another file.');
         }
         this.loading = false;
         event.target.value = '';
+    },
+
+    showError(e, fallback) {
+        // 419 = Laravel's CSRF/session check failed (session expired, or the
+        // page was open too long). The raw "CSRF token mismatch." means nothing
+        // to a visitor; a reload gets a fresh session and token.
+        if (e.response?.status === 419) {
+            this.sessionExpired = true;
+            this.error = 'Your session expired. Reload the page and try again.';
+            return;
+        }
+        this.sessionExpired = false;
+        this.error = e.response?.data?.message || fallback;
+    },
+
+    reload() {
+        window.location.reload();
     },
 
     applyProfile(data) {
@@ -97,7 +115,7 @@ Alpine.data('wizard', () => ({
                 this.error = data.message;
             }
         } catch (e) {
-            this.error = e.response?.data?.message || 'Enhance failed — try again in a bit.';
+            this.showError(e, 'Enhance failed — try again in a bit.');
         }
         this.enhancing[key] = false;
     },
@@ -124,7 +142,7 @@ Alpine.data('wizard', () => ({
                 : (data.meta?.sample ? 'Showing sample job matches (no live job search configured for this demo).' : null);
             this.step = 3;
         } catch (e) {
-            this.error = e.response?.data?.message || 'Something went wrong finding matches.';
+            this.showError(e, 'Something went wrong finding matches.');
         }
         this.loading = false;
     },
